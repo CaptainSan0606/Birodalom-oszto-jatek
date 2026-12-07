@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nevenincs király földosztása-ME</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body class="text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <header class="bg-[#475569] border-b-4 border-black py-4 px-6 shadow-md text-white">
+        <div>
+            <h1 class="font-bold text-white">
+                Nevenincs király földosztása-ME
+            </h1>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto w-full p-4 flex-grow flex items-center justify-center">
+
+        <div id="start-screen" class="w-full max-w-xl menu-container">
+            <div class="roof-wrapper">
+                <div class="menu-teto"></div>
+            </div>
+
+            <section class="house-styled-card p-6 md:p-8">
+                <h2 class="text-2xl font-black mb-4 text-center">Kezdőablak</h2>
+
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-1">Játékos neve</label>
+                        <input type="text" id="player-name" placeholder="Adja meg a nevét..."
+                            class="w-full px-4 py-2 bg-white border-2 border-slate-700 focus:ring-2 focus:ring-slate-900 outline-none text-slate-900 font-medium">
+                        <p id="name-error" class="text-rose-600 text-xs mt-1 font-bold hidden">A név megadása kötelező!
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-1">Pálya kiválasztása</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button type="button" data-diff="easy"
+                                class="level-btn px-4 py-3 border-2 border-slate-700 bg-slate-800 text-white font-bold text-center transition">
+                                Könnyű
+                                <span class="block text-xs font-normal text-slate-300 mt-0.5">5x5 tábla</span>
+                            </button>
+                            <button type="button" data-diff="medium"
+                                class="level-btn px-4 py-3 border-2 border-slate-700 bg-white hover:bg-slate-100 font-bold text-center text-slate-800 transition">
+                                Közepes
+                                <span class="block text-xs font-normal text-slate-600 mt-0.5">7x7 tábla</span>
+                            </button>
+                            <button type="button" data-diff="hard"
+                                class="level-btn px-4 py-3 border-2 border-slate-700 bg-white hover:bg-slate-100 font-bold text-center text-slate-800 transition">
+                                Nehéz
+                                <span class="block text-xs font-normal text-slate-600 mt-0.5">10x10 tábla</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="start-btn"
+                        class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 border-2 border-slate-900 shadow transition duration-150">
+                        Játék indítása
+                    </button>
+                </div>
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" id="load-saved-btn"
+                        class="w-full px-3 py-2 bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold transition border-2 border-slate-700">
+                        Mentések
+                    </button>
+                    <button type="button" id="leaderboard-btn"
+                        class="w-full px-3 py-2 bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold transition border-2 border-slate-700">
+                        Ranglista
+                    </button>
+                    <button type="button" id="rules-btn"
+                        class="w-full px-3 py-2 bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold transition border-2 border-slate-700">
+                        Játékszabályok
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <section id="game-screen"
+            class="w-full max-w-3xl bg-[#475569] shadow-xl border-4 border-[#1e293b] p-4 md:p-6 hidden text-white">
+            <div
+                class="flex flex-wrap justify-between items-center bg-slate-100 p-3 border-2 border-slate-700 mb-4 gap-2">
+                <div>
+                    <span class="text-xs text-slate-500 block">Játékos</span>
+                    <span id="display-player" class="font-bold text-slate-800"></span>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-500 block">Pálya</span>
+                    <span id="display-diff" class="font-bold text-slate-800 capitalize"></span>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-500 block">Eltelt idő</span>
+                    <span id="display-timer" class="font-mono font-bold text-slate-800 text-lg">00:00</span>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" id="save-btn"
+                        class="px-3 py-1.5 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition border border-slate-800">
+                        Mentés
+                    </button>
+                    <button type="button" id="exit-btn"
+                        class="px-3 py-1.5 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition border border-slate-800">
+                        Főmenü
+                    </button>
+                </div>
+            </div>
+
+            <div id="error-banner"
+                class="hidden mb-4 p-3 bg-rose-100 border-2 border-rose-600 text-rose-800 text-xs font-bold">
+                <span id="error-text">Szabálytalanság észlelhető a táblán!</span>
+            </div>
+
+            <div class="w-full flex justify-center mb-4">
+                <div id="jatek-ter-container" class="w-full max-w-[640px]"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="rules-modal" class="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white max-w-lg w-full p-6 border-4 border-slate-800">
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Játékszabály:</h3>
+            <div class="text-sm text-slate-700 space-y-2 max-h-96 overflow-y-auto pr-1">
+                <p><strong>Megfelelő birtokméret:</strong> minden házhoz pontosan annyi mező tartozik, amekkora szám a
+                    házon szerepel. A
+                    ház saját mezője is beleszámít a birtok méretébe.</p>
+                <p><strong>Összefüggő birtokok:</strong> minden birtok mezői vízszintesen vagy függőlegesen kapcsolódnak
+                    egymáshoz. Az
+                    átlós érintkezés nem számít összeköttetésnek.</p>
+                <p><strong>Egy ház birtokonként:</strong> minden birtokon pontosan egy ház található. Két ház nem
+                    tartozhat ugyanahhoz az összefüggő területhez.</p>
+                <p><strong>Elkülönített birtokok:</strong> különböző birtokok nem érintkezhetnek egymással vízszintesen
+                    vagy
+                    függőlegesen,
+                    közöttük falnak kell húzódnia. De: sarkukkal érintkezhetnek!</p>
+                <p><strong>Összefüggő falrendszer:</strong> minden falnak kapcsolódnia kell a többi falhoz vízszintes
+                    vagy függőleges
+                    irányban, vagyis a falaknak egyetlen összefüggő hálózatot kell alkotniuk.</p>
+                <p><strong>Nincsenek "tömör" faltömbök:</strong> a falak nem foglalhatnak el teljes egészében egyetlen
+                    2x2-es területet
+                    sem.</p>
+            </div>
+            <button type="button"
+                class="close-modal-btn mt-5 w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 border-2 border-slate-900 transition">
+                Értem
+            </button>
+        </div>
+    </div>
+
+    <div id="load-modal"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white shadow-2xl max-w-lg w-full p-6 border-4 border-slate-800">
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Elmentett játékállások:
+            </h3>
+            <div id="saved-games-list" class="min-h-[160px] max-h-80 overflow-y-auto pr-1">
+            </div>
+            <button type="button"
+                class="close-modal-btn mt-5 w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 border-2 border-slate-900 transition">
+                Bezárás
+            </button>
+        </div>
+    </div>
+
+    <div id="leaderboard-modal"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white shadow-2xl max-w-lg w-full p-6 border-4 border-slate-800">
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Ranglista:
+            </h3>
+            <div class="flex border-b-2 border-slate-700 mb-4">
+                <button type="button" data-tab="easy"
+                    class="lb-tab-btn flex-1 py-2 font-bold text-sm text-slate-900 border-b-4 border-slate-900">Könnyű</button>
+                <button type="button" data-tab="medium"
+                    class="lb-tab-btn flex-1 py-2 font-bold text-sm text-slate-500 hover:text-slate-800">Közepes</button>
+                <button type="button" data-tab="hard"
+                    class="lb-tab-btn flex-1 py-2 font-bold text-sm text-slate-500 hover:text-slate-800">Nehéz</button>
+            </div>
+            <div id="lb-content" class="min-h-[160px]"></div>
+            <button type="button"
+                class="close-modal-btn mt-5 w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 border-2 border-slate-900 transition">Bezárás</button>
+        </div>
+    </div>
+
+    <div id="victory-modal"
+        class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white shadow-2xl max-w-md w-full p-6 text-center border-4 border-slate-800">
+            <h3 class="text-2xl font-black text-slate-900 mb-1">Nyertél!</h3>
+            <p class="text-sm text-slate-600 mb-4">Sikeres földosztás</p>
+            <div class="flex justify-between"><span class="text-slate-600">Játékos:</span> <span id="vic-player"
+                    class="font-bold"></span></div>
+            <div class="flex justify-between"><span class="text-slate-600">Pálya:</span> <span id="vic-diff"
+                    class="font-bold capitalize"></span></div>
+            <div class="flex justify-between mb-3"><span class="text-slate-600">Időeredmény:</span> <span id="vic-time"
+                    class="font-bold text-slate-900"></span></div>
+            <button type="button" id="victory-home-btn"
+                class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 border-2 border-slate-900 transition">
+                Visszatérés a főmenübe
+            </button>
+        </div>
+    </div>
+
+    <div id="toast"
+        class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 shadow-lg text-sm transition opacity-0 pointer-events-none z-50 border-2 border-slate-700">
+        Üzenet
+    </div>
+
+    <footer class="text-center py-3 text-xs text-slate-800 font-bold">
+        Molnár Előd, F0306F 2026/11
+    </footer>
+
+    <script src="levels.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
